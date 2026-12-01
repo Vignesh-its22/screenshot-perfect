@@ -1,29 +1,40 @@
-# Welcome to your Lovable project
+# DisasterX AI
 
-This project was built with [Lovable](https://lovable.dev).
+**Agentic AI-powered disaster assessment and emergency response.**
+See the Disaster. Understand the Impact. Coordinate the Response.
 
-## Build with Lovable
+## What it does
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+| Module | What is implemented |
+| --- | --- |
+| Evidence intake | UAV images/videos, satellite imagery, GeoJSON/CSV; extension, size and file-signature checks; capture metadata |
+| Object detection | Pretrained COCO-SSD (TensorFlow.js) running in the browser on images and sampled video frames |
+| Damage assessment | Flood-extent heuristic (colour + texture), before/after change detection, analyst override |
+| Georeferencing | Pinhole projection of detections to latitude/longitude with uncertainty; accuracy evaluation against ground truth (10 m target) |
+| GIS map | Leaflet + OpenStreetMap, clustered markers, layers, GeoJSON import/export |
+| Agentic AI | Orchestrator running six agents over a shared blackboard with failure isolation and an execution log |
+| Risk and response | Configurable weighted risk score, resource recommendations, road routing that avoids blocked segments |
+| Reports | CSV, GeoJSON, JSON and PDF exports |
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Honesty rules
+
+- Every record shows its origin: model, sample, heuristic, analyst or imported.
+- The bundled scenario and image are sample data and are labelled as such everywhere.
+- No positional accuracy is claimed until an evaluation against surveyed points is run.
+- No trained damage model or language model is connected; the app says so.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+bun install
+bun run dev      # start the app
+bun run test     # unit and workflow tests
+bun run build    # production build
 ```
 
-## Built with
+Core logic is in `src/lib/disaster/`, screens in `src/routes/`, tests in `src/test/`.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Notes
+
+- Data is kept in memory for the session only; nothing is uploaded to a server.
+- The detection model is downloaded on first use, so no model weights are stored in this repository.

@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (DisasterX AI)
+
+- Domain logic lives in `src/lib/disaster/*.ts` as pure functions with tests in `src/test/disaster-*.test.ts`; route files only render and call them. Why: keeps scoring, georeferencing and agents testable.
+- Every result record carries an `origin` (model / sample / heuristic / manual / import) and the UI shows it with `OriginTag`. Why: sample or heuristic data must never read as AI inference.
+- Object detection runs in the browser (`detector.ts`, TensorFlow.js COCO-SSD, loaded on demand); there is no Python or server inference. When a model cannot load, show "MODEL NOT CONFIGURED" and no results. Why: user chose an all-in-app build.
+- Session state is the in-memory store in `store.tsx`; nothing is persisted and there is no sign-in. Why: user chose session-only data.
+- Browser-only code (Leaflet, canvas, TensorFlow, jsPDF) is imported dynamically inside effects or handlers, never at module scope of an SSR-reachable file. Why: pages are server-rendered.
+- Keep `leaflet` on 1.9.x with `leaflet.markercluster` 1.5.x. Why: markercluster 2.x targets Leaflet 2 and ships no CSS at the old paths.
+- Sample scenario values must be deterministic (no Date.now/Math.random at build time). Why: server and client render the same initial state.
+- Recharts series set `isAnimationActive={false}` and charts render through `ChartBox`. Why: respects reduced motion and avoids SSR measurement.

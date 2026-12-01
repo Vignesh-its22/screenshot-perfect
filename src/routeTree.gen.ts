@@ -10,33 +10,206 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgentsRouteImport } from './routes/agents'
+import { Route as DamageRouteImport } from './routes/damage'
+import { Route as DetectionRouteImport } from './routes/detection'
+import { Route as EvidenceRouteImport } from './routes/evidence'
+import { Route as MapRouteImport } from './routes/map'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as ResponseRouteImport } from './routes/response'
+import { Route as RiskRouteImport } from './routes/risk'
+import { Route as SatelliteRouteImport } from './routes/satellite'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SituationRouteImport } from './routes/situation'
+import { Route as UavRouteImport } from './routes/uav'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgentsRoute = AgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DamageRoute = DamageRouteImport.update({
+  id: '/damage',
+  path: '/damage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DetectionRoute = DetectionRouteImport.update({
+  id: '/detection',
+  path: '/detection',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvidenceRoute = EvidenceRouteImport.update({
+  id: '/evidence',
+  path: '/evidence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResponseRoute = ResponseRouteImport.update({
+  id: '/response',
+  path: '/response',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiskRoute = RiskRouteImport.update({
+  id: '/risk',
+  path: '/risk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SatelliteRoute = SatelliteRouteImport.update({
+  id: '/satellite',
+  path: '/satellite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SituationRoute = SituationRouteImport.update({
+  id: '/situation',
+  path: '/situation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UavRoute = UavRouteImport.update({
+  id: '/uav',
+  path: '/uav',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRoute
+  '/damage': typeof DamageRoute
+  '/detection': typeof DetectionRoute
+  '/evidence': typeof EvidenceRoute
+  '/map': typeof MapRoute
+  '/reports': typeof ReportsRoute
+  '/resources': typeof ResourcesRoute
+  '/response': typeof ResponseRoute
+  '/risk': typeof RiskRoute
+  '/satellite': typeof SatelliteRoute
+  '/settings': typeof SettingsRoute
+  '/situation': typeof SituationRoute
+  '/uav': typeof UavRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRoute
+  '/damage': typeof DamageRoute
+  '/detection': typeof DetectionRoute
+  '/evidence': typeof EvidenceRoute
+  '/map': typeof MapRoute
+  '/reports': typeof ReportsRoute
+  '/resources': typeof ResourcesRoute
+  '/response': typeof ResponseRoute
+  '/risk': typeof RiskRoute
+  '/satellite': typeof SatelliteRoute
+  '/settings': typeof SettingsRoute
+  '/situation': typeof SituationRoute
+  '/uav': typeof UavRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRoute
+  '/damage': typeof DamageRoute
+  '/detection': typeof DetectionRoute
+  '/evidence': typeof EvidenceRoute
+  '/map': typeof MapRoute
+  '/reports': typeof ReportsRoute
+  '/resources': typeof ResourcesRoute
+  '/response': typeof ResponseRoute
+  '/risk': typeof RiskRoute
+  '/satellite': typeof SatelliteRoute
+  '/settings': typeof SettingsRoute
+  '/situation': typeof SituationRoute
+  '/uav': typeof UavRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/agents'
+    | '/damage'
+    | '/detection'
+    | '/evidence'
+    | '/map'
+    | '/reports'
+    | '/resources'
+    | '/response'
+    | '/risk'
+    | '/satellite'
+    | '/settings'
+    | '/situation'
+    | '/uav'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agents'
+    | '/damage'
+    | '/detection'
+    | '/evidence'
+    | '/map'
+    | '/reports'
+    | '/resources'
+    | '/response'
+    | '/risk'
+    | '/satellite'
+    | '/settings'
+    | '/situation'
+    | '/uav'
+  id:
+    | '__root__'
+    | '/'
+    | '/agents'
+    | '/damage'
+    | '/detection'
+    | '/evidence'
+    | '/map'
+    | '/reports'
+    | '/resources'
+    | '/response'
+    | '/risk'
+    | '/satellite'
+    | '/settings'
+    | '/situation'
+    | '/uav'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgentsRoute: typeof AgentsRoute
+  DamageRoute: typeof DamageRoute
+  DetectionRoute: typeof DetectionRoute
+  EvidenceRoute: typeof EvidenceRoute
+  MapRoute: typeof MapRoute
+  ReportsRoute: typeof ReportsRoute
+  ResourcesRoute: typeof ResourcesRoute
+  ResponseRoute: typeof ResponseRoute
+  RiskRoute: typeof RiskRoute
+  SatelliteRoute: typeof SatelliteRoute
+  SettingsRoute: typeof SettingsRoute
+  SituationRoute: typeof SituationRoute
+  UavRoute: typeof UavRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +221,115 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agents': {
+      id: '/agents'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof AgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/damage': {
+      id: '/damage'
+      path: '/damage'
+      fullPath: '/damage'
+      preLoaderRoute: typeof DamageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/detection': {
+      id: '/detection'
+      path: '/detection'
+      fullPath: '/detection'
+      preLoaderRoute: typeof DetectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evidence': {
+      id: '/evidence'
+      path: '/evidence'
+      fullPath: '/evidence'
+      preLoaderRoute: typeof EvidenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/response': {
+      id: '/response'
+      path: '/response'
+      fullPath: '/response'
+      preLoaderRoute: typeof ResponseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risk': {
+      id: '/risk'
+      path: '/risk'
+      fullPath: '/risk'
+      preLoaderRoute: typeof RiskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/satellite': {
+      id: '/satellite'
+      path: '/satellite'
+      fullPath: '/satellite'
+      preLoaderRoute: typeof SatelliteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/situation': {
+      id: '/situation'
+      path: '/situation'
+      fullPath: '/situation'
+      preLoaderRoute: typeof SituationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uav': {
+      id: '/uav'
+      path: '/uav'
+      fullPath: '/uav'
+      preLoaderRoute: typeof UavRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgentsRoute: AgentsRoute,
+  DamageRoute: DamageRoute,
+  DetectionRoute: DetectionRoute,
+  EvidenceRoute: EvidenceRoute,
+  MapRoute: MapRoute,
+  ReportsRoute: ReportsRoute,
+  ResourcesRoute: ResourcesRoute,
+  ResponseRoute: ResponseRoute,
+  RiskRoute: RiskRoute,
+  SatelliteRoute: SatelliteRoute,
+  SettingsRoute: SettingsRoute,
+  SituationRoute: SituationRoute,
+  UavRoute: UavRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
